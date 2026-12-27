@@ -109,6 +109,18 @@ main:not(.paso){margin-bottom:3rem}
 .nombre{width:min(100%,52rem);display:grid;gap:1rem}.nombre input{font-size:2.2rem;text-align:center;min-height:4.5rem}
 .teclas{display:grid;grid-template-columns:repeat(12,1fr);gap:.45rem}.teclas button{background:var(--crema);font-size:1.6rem;min-height:3.3rem;border-radius:.7rem;padding:0;display:grid;place-items:center}.teclas svg{width:2rem}.teclas .ancha{grid-column:span 2}
 .error{background:#fff;color:var(--rojo);border:.2rem solid var(--rojo);border-radius:.8rem;padding:.6rem 1rem;font-weight:700}
+.morado{background:var(--morado);color:#fff}.dos .morado{flex-direction:column;gap:.3rem;text-align:center;font-size:clamp(1.3rem,2.3vw,2.1rem);padding:.6rem .5rem 1rem}.dos .morado svg{width:clamp(3rem,5vw,4.6rem)}.dos{grid-template-columns:1fr 1fr .62fr}
+.ordenar{display:flex;align-items:center;gap:.5rem;font:600 1.1rem/1 Fredoka,sans-serif}.ordenar select{width:auto;min-height:3.4rem;font:600 1.05rem/1 Fredoka,sans-serif;border-radius:1rem}
+.libro{position:relative}.sello{position:absolute;left:54%;bottom:12%;transform:translateX(-50%);background:#fff;color:var(--tinta);border-radius:2rem;padding:.1rem .55rem .1rem .3rem;display:flex;align-items:center;gap:.2rem;font:600 1rem/1.3 Fredoka,sans-serif;box-shadow:0 0 0 .12rem var(--tinta)}.sello svg{width:1.2rem;height:1.2rem}
+.tapa.foto+.sello{left:auto;right:.3rem;top:.4rem;bottom:auto;transform:none}
+.cinco{display:flex;justify-content:center;width:min(100%,10rem)}.cinco svg{width:20%}
+.valorar~.enorme{min-height:4.6rem!important;padding-block:.6rem .9rem}.valorar~.enorme svg{width:3rem}.centro:has(.valorar) .juntos .libro{width:min(clamp(7rem,14vw,11rem),18vh)}
+.valorar{background:#fff;border-radius:1.6rem;padding:.4rem 1.4rem .6rem;max-width:100%}.estrellas{display:flex;justify-content:center;gap:clamp(.1rem,1vw,.8rem)}.estrellas button{background:none;padding:.2rem;border-radius:1rem;flex:none;width:min(6.5rem,13vh,16vw)}.valorar p{font:600 1.9rem/1.2 Fredoka,sans-serif;min-height:1.2em}
+.mis{display:flex;align-items:center;justify-content:center;gap:1.5rem;flex-wrap:wrap}.mis .animal{width:clamp(6rem,11vw,9rem)}.mis h1{text-align:left;margin:0 0 .6rem}.sub{font-size:1.7rem;text-align:center;margin:1.6rem 0 1rem}
+.cifras{list-style:none;margin:.8rem 0 1.2rem;padding:0;display:flex;flex-wrap:wrap;gap:.8rem}.cifras li{background:#fff;border-radius:1.1rem;padding:.5rem 1.2rem;text-align:center;font-size:1.15rem;line-height:1.25}.cifras b{display:block;font:700 2.4rem/1.1 Fredoka,sans-serif;color:var(--morado)}
+.tops{display:grid;grid-template-columns:repeat(auto-fit,minmax(16rem,1fr));gap:1rem}.tops ol{margin:.6rem 0 0;padding-left:1.5rem}
+.tabla{overflow-x:auto;background:#fff;border-radius:1rem;margin-top:.8rem}table{border-collapse:collapse;width:100%}td,.tabla th{padding:.5rem .8rem;text-align:center;border-top:2px solid #EADFC2;overflow-wrap:normal}thead th{border-top:0!important;white-space:nowrap}thead button{background:none;font-size:1rem;min-height:2.8rem;padding:.3rem .5rem;border-radius:.5rem}tbody th{position:sticky;left:0;background:#fff;text-align:left!important;display:flex;align-items:center;gap:.6rem;min-width:9rem}tbody .animal{width:2.2rem;flex:none}
+.accion .ordenar select{min-height:3rem;border-radius:.8rem}
 /* profe */
 .profe{background:var(--crema);border-radius:1.4rem;padding:clamp(.9rem,2vw,1.8rem);margin-bottom:2rem}
 .profe h1{font-size:2rem}.profe h2{font-size:1.45rem}
@@ -144,6 +156,8 @@ dialog{border:0;border-radius:1.4rem;padding:1.4rem;background:var(--crema);colo
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}.confeti{display:none}}
 @media(prefers-contrast:more){.tapa,.tarj,.chico,.enorme{outline:2px solid var(--tinta)}}
 #vivo{top:0;left:0}
+@media(max-width:62rem){.busca{flex-basis:100%;max-width:none;margin:0}}
+@media(max-width:40rem){.dos{grid-template-columns:1fr 1fr}.dos .morado{grid-column:1/-1;flex-direction:row;min-height:4.6rem;padding:.6rem}.dos .morado svg{width:2.6rem}.ordenar{flex:1 1 100%}.ordenar select{flex:1}.mis{gap:.8rem}.mis h1{text-align:center}.mis .cifras{justify-content:center;gap:.5rem}.cifras li{padding:.4rem .8rem;font-size:1rem}.valorar{padding:.6rem .4rem .8rem}}
 </style>
 </head>
 <body>
@@ -309,7 +323,7 @@ function normaliza(o){
  r.alumnos=o.alumnos.map(a=>({id:id(a),nombre:limpia(a.nombre,30)||mal(),animal:ANIMALES[a.animal]?a.animal:'gato'}));
  const fuera=new Set();
  r.prestamos=o.prestamos.map(p=>{
-  const q={id:id(p),libroId:String(p.libroId),alumnoId:String(p.alumnoId),titulo:limpia(p.titulo),alumno:limpia(p.alumno,30),animal:ANIMALES[p.animal]?p.animal:'gato',salida:p.salida,devuelto:p.devuelto||null,plazo:plazoOk(p.plazo)?+p.plazo:15};
+  const q={id:id(p),libroId:String(p.libroId),alumnoId:String(p.alumnoId),titulo:limpia(p.titulo),alumno:limpia(p.alumno,30),animal:ANIMALES[p.animal]?p.animal:'gato',salida:p.salida,devuelto:p.devuelto||null,plazo:plazoOk(p.plazo)?+p.plazo:15,estrellas:p.devuelto&&estOk(p.estrellas)?p.estrellas:0};
   if(!esFecha(q.salida)||(q.devuelto&&(!esFecha(q.devuelto)||q.devuelto<q.salida)))mal('Hay un préstamo con una fecha que no es válida.');
   if(!q.devuelto){
    if(fuera.has(q.libroId))mal('Hay un libro prestado a dos alumnos a la vez.');fuera.add(q.libroId);
@@ -318,6 +332,7 @@ function normaliza(o){
   return q});
  return r;
 }
+const estOk=n=>Number.isInteger(n)&&n>=1&&n<=5;
 const plazoOk=n=>Number.isInteger(+n)&&+n>=1&&+n<=90;
 function carga(){
  let raw;
@@ -360,12 +375,35 @@ function presta(libroId,alumnoId){
   const b=libro(libroId,e),a=alumno(alumnoId,e);
   if(!b||!a)throw new Aviso('Este libro o este nombre ya no está. Empieza otra vez.');
   if(prestamoDe(libroId,e))throw new Aviso('Este libro ya lo tiene otra persona.');
-  q={id:uid(),libroId,alumnoId,titulo:b.titulo,alumno:a.nombre,animal:a.animal,salida:hoy(),devuelto:null,plazo:e.config.plazo};e.prestamos.push(q)});
+  q={id:uid(),libroId,alumnoId,titulo:b.titulo,alumno:a.nombre,animal:a.animal,salida:hoy(),devuelto:null,plazo:e.config.plazo,estrellas:0};e.prestamos.push(q)});
  return q;
 }
 function devuelve(id,op){
  cambia('Libro devuelto',e=>{const p=e.prestamos.find(x=>x.id===id);if(!p||p.devuelto)throw new Aviso('Este libro ya está devuelto.');p.devuelto=hoy()<p.salida?p.salida:hoy()},op);
 }
+
+/* ===== Valoraciones y cuentas ===== */
+/* Cada alumno cuenta una vez por libro: vale su última valoración, aunque lo haya leído varias veces */
+const cierre=(a,b)=>(a.devuelto<b.devuelto?-1:a.devuelto>b.devuelto?1:0);
+function votos(l){const m=new Map();E_.prestamos.filter(p=>p.libroId===l&&p.estrellas).sort(cierre).forEach(p=>m.set(p.alumnoId,p.estrellas));return[...m.values()]}
+const media=v=>v.length?v.reduce((a,b)=>a+b,0)/v.length:0;
+const nota=n=>n.toLocaleString('es-ES',{maximumFractionDigits:1});
+function datosLibro(b){const v=votos(b.id);return{b,media:media(v),votos:v.length,veces:E_.prestamos.filter(p=>p.libroId===b.id).length}}
+/* Libros que ha terminado un alumno, sin repetir; se queda con el préstamo valorado más reciente */
+function leidos(a){const m=new Map();E_.prestamos.filter(p=>p.alumnoId===a&&p.devuelto).sort(cierre).forEach(p=>{const q=m.get(p.libroId);if(!q||p.estrellas||!q.estrellas)m.set(p.libroId,p)});return[...m.values()].sort(cierre).reverse()}
+function datosAlumno(a){const l=leidos(a.id),v=l.filter(p=>p.estrellas).map(p=>p.estrellas),t=E_.prestamos.filter(p=>p.alumnoId===a.id);return{a,nombre:a.nombre,leidos:l.length,resenas:v.length,media:media(v),prestamos:t.length,ahora:t.filter(p=>!p.devuelto).length,tarde:t.filter(p=>quedan(p)<0).length,l}}
+const ORDEN={titulo:'Título',estrellas:'Más estrellas',leidos:'Más prestados',nuevos:'Más nuevos',autor:'Autor'};
+function ordena(l,o){
+ if(o==='titulo')return alfa(l,'titulo');
+ if(o==='nuevos')return[...l].sort((a,b)=>E_.libros.indexOf(b)-E_.libros.indexOf(a));
+ const t=(a,b)=>col.compare(a.b.titulo,b.b.titulo);
+ return l.map(datosLibro).sort(o==='autor'?(a,b)=>!a.b.autor-!b.b.autor||col.compare(a.b.autor,b.b.autor)||t(a,b):o==='estrellas'?(a,b)=>b.media-a.media||b.votos-a.votos||t(a,b):(a,b)=>b.veces-a.veces||t(a,b)).map(x=>x.b);
+}
+const selOrden=()=>`<label class="ordenar"><span>Ordenar</span><select data-c="orden">${Object.entries(ORDEN).map(([k,t])=>`<option value="${k}" ${orden===k?'selected':''}>${t}</option>`).join('')}</select></label>`;
+const estr=(on,c='')=>svg(`<path transform="translate(50 53) scale(4.3)" d="M0-10L2.9-3.500L10-2.800L4.7 2L6.2 9L0 5.300L-6.2 9L-4.7 2L-10-2.800L-2.9-3.500Z" fill="${on?'#FFB703':'#fff'}" stroke="${T}" stroke-width="1.3" stroke-linejoin="round"/>`,c);
+const cinco=n=>`<span class="cinco" role="img" aria-label="${pl(n,'estrella','estrellas')}">${[1,2,3,4,5].map(i=>estr(i<=n)).join('')}</span>`;
+const sello=b=>{const v=votos(b.id);return v.length?`<span class="sello">${estr(1)}${nota(media(v))}</span>`:''};
+const GUSTA=['','Nada','Poco','Bien','Mucho','¡Me encanta!'];
 
 /* ===== Voz ===== */
 let voz=null;const tts=window.speechSynthesis;
@@ -385,6 +423,7 @@ const H1=t=>`<h1 tabindex="-1">${t}</h1>`;
 
 /* ===== Navegación ===== */
 let pant='inicio', F={}, pila=[], vozTexto='', cambioEn=0, filtro='todos', busq='', diaPintado=hoy();
+let orden='titulo', ordAl=['leidos',-1];
 let abierto=false, tab='libros', bLib='', bHis='', bAl='';
 function ir(p,f={},{limpiaPila=false,sinPila=false}={}){
  if(limpiaPila)pila=[];else if(!sinPila)pila.push([pant,{...F}]);
@@ -410,12 +449,12 @@ const intro=(voz,h,clase='')=>({voz,html:`<main class="paso ${clase}">${barra()}
 const P={
 inicio(){
  const hay=E_.libros.length;
- return{voz:hay?'¡Hola! ¿Quieres coger un libro? Toca el botón verde. ¿Quieres devolver un libro? Toca el botón azul.':'¡Hola! Todavía no hay libros en la estantería.',html:`<main>
+ return{voz:hay?'¡Hola! ¿Quieres coger un libro? Toca el botón verde. ¿Quieres devolver un libro? Toca el botón azul. ¿Quieres ver tus lecturas? Toca la estrella.':'¡Hola! Todavía no hay libros en la estantería.',html:`<main>
  <header class="cab">${buho()}<div>${H1(esc(E_.config.nombre))}<p class="globo">${hay?'¡Hola! ¿Qué quieres hacer?':'¡Hola! Aún no hay libros.'}</p></div>
  <div class="util">${bEsc()}<button class="chico" data-a="profe">${IC.profe}Profe</button></div></header>
- ${hay?`<div class="dos"><button class="enorme verde" data-a="coger">${IC.coger}<span>Coger<br>un libro</span></button><button class="enorme azul" data-a="devolver">${IC.devolver}<span>Devolver<br>un libro</span></button></div>
+ ${hay?`<div class="dos"><button class="enorme verde" data-a="coger">${IC.coger}<span>Coger<br>un libro</span></button><button class="enorme azul" data-a="devolver">${IC.devolver}<span>Devolver<br>un libro</span></button><button class="enorme morado" data-a="mis">${estr(1)}<span>Mis lecturas</span></button></div>
  <div class="filtros" role="group" aria-label="Qué libros ver">${[['todos','Todos',IC.todos],['aqui','Están aquí',svg(li('M16 54L40 78L86 24','#1F9D55',14))],['prestados','Prestados',animal('zorro')]].map(([k,t,i])=>`<button data-a="filtro" data-id="${k}" aria-pressed="${filtro===k}">${i}${t}</button>`).join('')}
- <label class="busca"><span class="oculto">Buscar un libro</span>${IC.lupa}<input type="search" id="busq" data-i="busq" placeholder="Buscar" value="${esc(busq)}" autocomplete="off"></label></div>`:'<div style="height:1rem"></div>'}
+ ${selOrden()}<label class="busca"><span class="oculto">Buscar un libro</span>${IC.lupa}<input type="search" id="busq" data-i="busq" placeholder="Buscar" value="${esc(busq)}" autocomplete="off"></label></div>`:'<div style="height:1rem"></div>'}
  <section class="mueble" aria-label="Estantería"><ul class="baldas" id="baldas">${baldas()}</ul></section>
  ${hay?`<section class="quien"><h2>¿Quién tiene los libros?</h2>${quien()}</section>`:`<div class="opciones"><button class="verde" data-a="misLibros">Añadir mis libros</button><button class="blanco" data-a="ejemplos">Cargar 12 cuentos de ejemplo</button></div><p style="text-align:center;margin-top:1rem"><button class="chico" data-a="misDatos">Ya tengo datos guardados</button></p>`}
  </main>`}},
@@ -436,6 +475,14 @@ dLibro(){const l=activos().filter(p=>p.alumnoId===F.a).map(p=>libro(p.libroId));
  return intro('¿Qué libro devuelves? Toca tu libro.',`${H1('¿Qué libro devuelves?')}${rejilla(l,'devuelvoLibro')}`)},
 dConfirma(){const p=E_.prestamos.find(x=>x.id===F.pid);if(!p||p.devuelto)return aviso('¡Ya está!','Este libro ya está devuelto.');
  return intro(`${nomA(p)}, ¿devuelves el libro ${titL(p)}? Toca sí o no.`,`<div class="centro">${H1('¿Devuelves este libro?')}<div class="juntos">${kid({nombre:nomA(p),animal:aniA(p)})}<div class="libro">${tapaDe(p)}</div></div>${siNo('Sí, lo devuelvo','devuelvoYa')}</div>`)},
+valora(){const p=E_.prestamos.find(x=>x.id===F.pid);if(!p||!p.devuelto)return aviso('¡Ups!','Empieza otra vez.');const n=F.est||0;
+ return{voz:`¿Te ha gustado el libro ${titL(p)}? Toca las estrellas. Una estrella es nada. Cinco estrellas es me encanta.`,html:`<main class="paso"><nav class="barra"><button class="chico" data-a="ahoraNo">Ahora no</button><span class="esp"></span>${bEsc()}</nav><div class="centro">${H1('¿Te ha gustado?')}<div class="juntos"><div class="libro">${tapaDe(p)}</div></div>
+ <div class="valorar"><div class="estrellas" role="group" aria-label="Estrellas">${[1,2,3,4,5].map(i=>`<button data-a="estrella" data-id="${i}" aria-pressed="${n===i}" aria-label="${pl(i,'estrella','estrellas')}: ${GUSTA[i]}">${estr(i<=n)}</button>`).join('')}</div><p id="gusta" aria-live="polite">${GUSTA[n]||'Toca una estrella'}</p></div>
+ <button class="enorme verde" id="valorado" data-a="valoroYa" style="min-height:5.5rem;min-width:min(100%,20rem);${n?'':'visibility:hidden'}">${IC.si}Listo</button></div></main>`}},
+mQuien(){return E_.alumnos.length?intro('¿Quién eres? Toca tu nombre.',`${H1('¿Quién eres?')}${nombres(E_.alumnos,false)}`):aviso('Aún no hay lecturas','Coge tu primer libro.')},
+mis(){const a=alumno(F.a);if(!a)return aviso('¡Ups!','Empieza otra vez.');const d=datosAlumno(a),n=[[d.leidos,d.leidos===1?'libro leído':'libros leídos'],[d.resenas,d.resenas===1?'reseña':'reseñas'],[d.ahora,'en casa']];
+ return intro(`${a.nombre}, has leído ${pl(d.leidos,'libro','libros')} y has puesto estrellas a ${pl(d.resenas,'libro','libros')}. ${d.leidos?'Toca un libro para poner o cambiar sus estrellas.':''}`,`<div class="mis"><div class="kid">${animal(a.animal)}</div><div>${H1(esc(a.nombre))}<ul class="cifras">${n.map(([x,t])=>`<li><b>${x}</b>${t}</li>`).join('')}</ul></div></div>
+ ${d.l.length?`<h2 class="sub">Mis libros leídos</h2><ul class="tarjs libros">${d.l.map(p=>`<li><button class="tarj" data-a="valoroOtra" data-id="${p.id}" aria-label="${esc(titL(p))}, ${p.estrellas?pl(p.estrellas,'estrella','estrellas'):'sin estrellas'}"><span class="libro">${tapaDe(p)}</span>${cinco(p.estrellas)}</button></li>`).join('')}</ul>`:'<p class="nadie" style="text-align:center">Aquí saldrán los libros que devuelvas.</p>'}`)},
 dFin(){const p=E_.prestamos.find(x=>x.id===F.pid);
  return{voz:`¡Gracias, ${nomA(p)}! Deja el libro en la estantería.`,html:`<main class="paso fiesta">${confeti()}<nav class="barra"><span class="esp"></span>${bEsc()}</nav><div class="centro">${H1(`¡Gracias, ${esc(nomA(p))}!`)}<div class="juntos">${buho()}<div class="libro">${tapaDe(p)}</div></div><p style="font-size:1.6rem">Pon el libro en la estantería.</p><button class="enorme verde" data-a="casa" style="min-height:5.5rem;min-width:min(100%,20rem)">${IC.si}Listo</button></div></main>`}},
 aviso(){return aviso(F.t,F.m)},
@@ -444,7 +491,7 @@ entrar(){if(E_.config.multi&&!F.x)F.x=[6+Math.floor(Math.random()*4),3+Math.floo
  ${E_.config.multi?`<label class="campo" style="margin:0">¿Cuánto es ${F.x[0]} × ${F.x[1]}?<input id="mul" inputmode="numeric" autocomplete="off"></label>`:''}
  <label class="campo" style="margin:0">Contraseña<input id="cla" type="password" autocomplete="off"></label><div id="err" role="alert"></div><button class="enorme verde" style="min-height:4.5rem">Entrar</button></form></div></main>`}},
 profe(){if(!abierto){pant='entrar';return P.entrar()}
- const t=[['libros','Libros'],['alumnos','Alumnos'],['historial','Historial'],['ajustes','Ajustes'],['copia','Datos']];
+ const t=[['libros','Libros'],['alumnos','Alumnos'],['historial','Historial'],['cifras','Estadísticas'],['ajustes','Ajustes'],['copia','Datos']];
  return{html:`<nav class="barra"><button class="chico" data-a="casa">${IC.casa}Volver a la biblioteca</button></nav><main class="profe">${H1('Zona del profe')}
  <div class="tabs" role="tablist" aria-label="Apartados">${t.map(([k,n])=>`<button role="tab" id="t-${k}" aria-controls="panel" aria-selected="${tab===k}" tabindex="${tab===k?0:-1}" data-a="tab" data-id="${k}">${n}</button>`).join('')}</div>
  <div role="tabpanel" id="panel" aria-labelledby="t-${tab}">${Z[tab]()}</div>${barraDeshacer()}</main>`}}
@@ -452,14 +499,14 @@ profe(){if(!abierto){pant='entrar';return P.entrar()}
 const aviso=(t,m)=>intro(`${t}. ${m}`,`<div class="centro">${buho()}${H1(esc(t))}<p style="font-size:1.6rem">${esc(m)}</p><button class="enorme verde" data-a="casa" style="min-width:16rem;min-height:5.5rem">Vale</button></div>`,'conbuho');
 const siNo=(t,a)=>`<div class="respuestas"><button class="enorme verde" data-a="${a}">${IC.si}${t}</button><button class="enorme blanco" data-a="atras">${IC.no}No</button></div>`;
 const nombres=(l,nuevo)=>`<ul class="tarjs">${alfa(l,'nombre').map(a=>`<li><button class="tarj" data-a="soy" data-id="${a.id}">${animal(a.animal)}${esc(a.nombre)}</button></li>`).join('')}${nuevo?`<li><button class="tarj nuevo" data-a="noEstoy">${IC.mas}No estoy</button></li>`:''}</ul>`;
-const rejilla=(l,a)=>`<ul class="tarjs libros">${l.map(b=>`<li><button class="tarj" data-a="${a}" data-id="${b.id}" aria-label="${esc(b.titulo)}"><span class="libro">${tapa(b)}</span></button></li>`).join('')}</ul>`;
+const rejilla=(l,a)=>`<ul class="tarjs libros">${l.map(b=>`<li><button class="tarj" data-a="${a}" data-id="${b.id}" aria-label="${esc(b.titulo)}"><span class="libro">${tapa(b)}${sello(b)}</span></button></li>`).join('')}</ul>`;
 const confeti=()=>`<div class="confeti" aria-hidden="true">${Array.from({length:36},(_,i)=>`<i style="left:${(i*37)%100}%;background:${['#D62839','#1F4FD1','#0B7A4B','#6B3FB0','#fff','#EF6A32'][i%6]};animation-delay:${(i%12)*.16}s"></i>`).join('')}</div>`;
 function baldas(){
  if(!E_.libros.length)return '';
  const q=plano(busq.trim());
- const l=alfa(E_.libros,'titulo').filter(b=>{const p=prestamoDe(b.id);return(filtro==='todos'||(filtro==='aqui')===!p)&&(!q||plano(b.titulo+' '+b.autor+' '+(p?nomA(p):'')).includes(q))});
+ const l=ordena(E_.libros,orden).filter(b=>{const p=prestamoDe(b.id);return(filtro==='todos'||(filtro==='aqui')===!p)&&(!q||plano(b.titulo+' '+b.autor+' '+(p?nomA(p):'')).includes(q))});
  return l.map(b=>{const p=prestamoDe(b.id);
-  if(!p)return `<li><button class="libro" data-a="tocoLibro" data-id="${b.id}" aria-label="Coger ${esc(b.titulo)}">${tapa(b)}</button></li>`;
+  if(!p)return `<li><button class="libro" data-a="tocoLibro" data-id="${b.id}" aria-label="Coger ${esc(b.titulo)}${votos(b.id).length?`, ${nota(media(votos(b.id)))} estrellas`:''}">${tapa(b)}${sello(b)}</button></li>`;
   const d=diasDe(p),t=quedan(p)<0;
   return `<li><div class="hueco" role="img" aria-label="${esc(b.titulo)}. Lo tiene ${esc(nomA(p))}, ${d?dd(d):'desde hoy'}${t?', se ha pasado el plazo':''}" title="${esc(b.titulo)}">${animal(aniA(p))}<b>${esc(nomA(p))}</b><span class="chapa ${t?'tarde':''}">${d?dd(d):'Desde hoy'}</span></div></li>`}).join('')
  ||`<li class="vacio">${q?'No encuentro ese libro.':filtro==='prestados'?'No hay libros prestados.':'No queda ningún libro aquí.'}</li>`;
@@ -473,16 +520,24 @@ function quien(){
 const barraDeshacer=()=>{const u=pilaDeshacer[pilaDeshacer.length-1];return u&&u.despues===E_.rev?`<div class="undo"><span>${esc(u.texto)}</span><button class="b" data-a="deshacer" id="undo">${IC.deshacer}Deshacer</button></div>`:''};
 const filtra=(l,q,f)=>{q=plano(q.trim());return q?l.filter(x=>plano(f(x)).includes(q)):l};
 const L={
-libros:()=>filtra(alfa(E_.libros,'titulo'),bLib,b=>b.titulo+' '+b.autor).map(b=>{const p=prestamoDe(b.id);return `<li><span class="mini">${tapa(b)}</span><div class="info"><b>${esc(b.titulo)}</b><small>${esc(b.autor||'Sin autor')}${p?` · Lo tiene ${esc(nomA(p))}`:''}</small></div><button class="b borde" data-a="editaLibro" data-id="${b.id}" aria-label="Editar ${esc(b.titulo)}">Editar</button><button class="b borde" data-a="quitaLibro" data-id="${b.id}" aria-label="Quitar ${esc(b.titulo)}">Quitar</button></li>`}).join('')||'<li>No hay libros que mostrar.</li>',
+libros:()=>filtra(ordena(E_.libros,orden),bLib,b=>b.titulo+' '+b.autor).map(b=>{const p=prestamoDe(b.id),d=datosLibro(b);return `<li><span class="mini">${tapa(b)}</span><div class="info"><b>${esc(b.titulo)}</b><small>${esc(b.autor||'Sin autor')} · ${pl(d.veces,'préstamo','préstamos')}${d.votos?` · ★ ${nota(d.media)} (${pl(d.votos,'reseña','reseñas')})`:''}${p?` · Lo tiene ${esc(nomA(p))}`:''}</small></div><button class="b borde" data-a="editaLibro" data-id="${b.id}" aria-label="Editar ${esc(b.titulo)}">Editar</button><button class="b borde" data-a="quitaLibro" data-id="${b.id}" aria-label="Quitar ${esc(b.titulo)}">Quitar</button></li>`}).join('')||'<li>No hay libros que mostrar.</li>',
 alumnos:()=>filtra(alfa(E_.alumnos,'nombre'),bAl,a=>a.nombre).map(a=>{const n=activos().filter(p=>p.alumnoId===a.id).length,t=E_.prestamos.filter(p=>p.alumnoId===a.id).length;return `<li>${animal(a.animal)}<div class="info"><b>${esc(a.nombre)}</b><small>${pl(t,'préstamo','préstamos')}${n?` · Tiene ${pl(n,'libro','libros')} ahora`:''}</small></div><button class="b borde" data-a="editaAlumno" data-id="${a.id}" aria-label="Editar ${esc(a.nombre)}">Editar</button><button class="b borde" data-a="quitaAlumno" data-id="${a.id}" aria-label="Quitar ${esc(a.nombre)}">Quitar</button></li>`}).join('')||'<li>No hay alumnos que mostrar.</li>',
-historial:()=>filtra(E_.prestamos.map((p,i)=>({p,i})).sort((a,b)=>num(b.p.salida)-num(a.p.salida)||b.i-a.i).map(x=>x.p),bHis,p=>nomA(p)+' '+titL(p)).map(p=>{const q=quedan(p);return `<li>${animal(aniA(p))}<div class="info"><b>${esc(nomA(p))}: ${esc(titL(p))}</b><small>Salió el ${corta(p.salida)} · ${p.devuelto?`Devuelto el ${corta(p.devuelto)} (${diasDe(p)?dd(diasDe(p)):'el mismo día'})`:`<span class="${q<0?'tarde':''}">Prestado, hasta el ${corta(suma(p.salida,p.plazo))}${q<0?`, ${dd(-q)} tarde`:''}</span>`}</small></div>${p.devuelto?'':`<button class="b borde" data-a="marcaDevuelto" data-id="${p.id}" aria-label="Marcar devuelto ${esc(titL(p))}">Devuelto</button>`}<button class="b borde" data-a="editaPrestamo" data-id="${p.id}" aria-label="Corregir fechas de ${esc(nomA(p))}, ${esc(titL(p))}">Corregir fecha</button></li>`}).join('')||'<li>No hay préstamos que mostrar.</li>'
+historial:()=>filtra(E_.prestamos.map((p,i)=>({p,i})).sort((a,b)=>num(b.p.salida)-num(a.p.salida)||b.i-a.i).map(x=>x.p),bHis,p=>nomA(p)+' '+titL(p)).map(p=>{const q=quedan(p);return `<li>${animal(aniA(p))}<div class="info"><b>${esc(nomA(p))}: ${esc(titL(p))}</b><small>Salió el ${corta(p.salida)} · ${p.devuelto?`Devuelto el ${corta(p.devuelto)} (${diasDe(p)?dd(diasDe(p)):'el mismo día'})${p.estrellas?` · ★ ${p.estrellas}`:''}`:`<span class="${q<0?'tarde':''}">Prestado, hasta el ${corta(suma(p.salida,p.plazo))}${q<0?`, ${dd(-q)} tarde`:''}</span>`}</small></div>${p.devuelto?'':`<button class="b borde" data-a="marcaDevuelto" data-id="${p.id}" aria-label="Marcar devuelto ${esc(titL(p))}">Devuelto</button>`}<button class="b borde" data-a="editaPrestamo" data-id="${p.id}" aria-label="Corregir el préstamo de ${esc(nomA(p))}, ${esc(titL(p))}">Corregir</button></li>`}).join('')||'<li>No hay préstamos que mostrar.</li>'
 };
 const lista=k=>`<ul class="filas" id="filas">${L[k]()}</ul>`;
 const buscaP=(v,x)=>`<input type="search" data-i="${x}" aria-label="Buscar" placeholder="Buscar" value="${esc(v)}">`;
 const Z={
-libros:()=>`<h2>${pl(E_.libros.length,'libro','libros')}</h2><div class="accion"><button class="b verde" data-a="nuevoLibro">${IC.mas}Añadir un libro</button><button class="b borde" data-a="listaLibros">Pegar una lista</button>${E_.libros.length?buscaP(bLib,'bLib'):`<button class="b borde" data-a="ejemplos">Cargar 12 cuentos de ejemplo</button>`}</div>${lista('libros')}`,
+libros:()=>`<h2>${pl(E_.libros.length,'libro','libros')}</h2><div class="accion"><button class="b verde" data-a="nuevoLibro">${IC.mas}Añadir un libro</button><button class="b borde" data-a="listaLibros">Cargar una lista o un Excel</button>${E_.libros.length?selOrden()+buscaP(bLib,'bLib'):`<button class="b borde" data-a="ejemplos">Cargar 12 cuentos de ejemplo</button>`}</div>${lista('libros')}`,
 alumnos:()=>`<h2>${pl(E_.alumnos.length,'alumno','alumnos')}</h2><div class="accion"><button class="b verde" data-a="nuevoAlumno">${IC.mas}Añadir un alumno</button><button class="b borde" data-a="listaAlumnos">Pegar una lista</button>${buscaP(bAl,'bAl')}</div>${lista('alumnos')}`,
 historial:()=>`<h2>${pl(E_.prestamos.length,'préstamo','préstamos')}, ${activos().length} sin devolver</h2><div class="accion">${buscaP(bHis,'bHis')}</div>${lista('historial')}`,
+cifras:()=>{
+ const t=E_.alumnos.map(datosAlumno),[k,s]=ordAl,L_=E_.libros.map(datosLibro),x=E_.prestamos.filter(p=>p.devuelto).length,vv=E_.libros.flatMap(b=>votos(b.id));
+ t.sort((a,b)=>(k==='nombre'?s*col.compare(a.nombre,b.nombre):s*(a[k]-b[k]))||col.compare(a.nombre,b.nombre));
+ const top=(l,f)=>l.length?`<ol>${l.slice(0,5).map(d=>`<li>${esc(d.b.titulo)} <b>${f(d)}</b></li>`).join('')}</ol>`:'<p>Todavía no hay datos.</p>';
+ const C=[['nombre','Alumno'],['leidos','Leídos'],['resenas','Reseñas'],['media','Nota media'],['prestamos','Préstamos'],['ahora','Ahora'],['tarde','Con retraso']];
+ return `<h2>La clase</h2><ul class="cifras">${[[E_.prestamos.length,'préstamos'],[x,'devoluciones'],[vv.length,'reseñas'],[vv.length?nota(media(vv)):'–','nota media']].map(([n,t])=>`<li><b>${n}</b>${t}</li>`).join('')}</ul>
+ <div class="tops"><div class="panel"><h2>Mejor valorados</h2>${top(L_.filter(d=>d.votos).sort((a,b)=>b.media-a.media||b.votos-a.votos),d=>'★ '+nota(d.media))}</div><div class="panel"><h2>Más prestados</h2>${top(L_.filter(d=>d.veces).sort((a,b)=>b.veces-a.veces),d=>d.veces)}</div></div>
+ <h2>Cada alumno</h2>${t.length?`<div class="tabla" tabindex="0" role="region" aria-label="Estadísticas de cada alumno"><table><thead><tr>${C.map(([c,n])=>`<th scope="col" ${c===k?`aria-sort="${s>0?'ascending':'descending'}"`:''}><button data-a="ordAl" data-id="${c}" id="o-${c}">${n}${c===k?(s>0?' ▲':' ▼'):''}</button></th>`).join('')}</tr></thead><tbody>${t.map(d=>`<tr><th scope="row">${animal(d.a.animal)}${esc(d.nombre)}</th><td>${d.leidos}</td><td>${d.resenas}</td><td>${d.resenas?nota(d.media):'–'}</td><td>${d.prestamos}</td><td>${d.ahora}</td><td>${d.tarde}</td></tr>`).join('')}</tbody></table></div><p style="margin-top:.7rem">«Leídos» cuenta los libros devueltos, sin repetir el mismo libro.</p>`:'<p>No hay alumnos.</p>'}`},
 ajustes:()=>{const c=E_.config;return `<form data-f="ajustes" class="panel" style="max-width:38rem"><h2>Ajustes</h2>
  <label class="campo">Nombre de la biblioteca<input id="aNom" maxlength="40" value="${esc(c.nombre)}" required></label>
  <label class="campo">Días para devolver un libro<input id="aPla" type="number" min="1" max="90" step="1" value="${c.plazo}" required></label>
@@ -490,7 +545,7 @@ ajustes:()=>{const c=E_.config;return `<form data-f="ajustes" class="panel" styl
  <label class="campo">Contraseña del profe<input id="aCla" maxlength="40" value="${esc(c.clave)}" autocomplete="off" required><small>Sirve para que los niños no entren. No protege datos secretos.</small></label>
  <label class="check"><input type="checkbox" id="aMul" ${c.multi?'checked':''}>Pedir también una multiplicación al entrar</label>
  <div id="err" role="alert"></div><button class="b verde">Guardar ajustes</button></form>`},
-copia:()=>`<div class="panel" style="max-width:38rem"><h2>1. Guardar todos los datos</h2><p>Guarda en un archivo los libros con sus fotos, los alumnos, los préstamos, el historial y los ajustes. Hazlo de vez en cuando, y siempre antes de cambiar de aparato. La contraseña no va en el archivo.</p><div class="accion"><button class="b verde" data-a="guardaCopia" ${dañado?'disabled':''}>Guardar datos en un archivo</button></div></div>
+copia:()=>`<div class="panel" style="max-width:38rem"><h2>1. Guardar todos los datos</h2><p>Guarda en un archivo los libros con sus fotos, los alumnos, los préstamos, las estrellas, el historial y los ajustes. Hazlo de vez en cuando, y siempre antes de cambiar de aparato. La contraseña no va en el archivo.</p><div class="accion"><button class="b verde" data-a="guardaCopia" ${dañado?'disabled':''}>Guardar datos en un archivo</button></div></div>
  <div class="panel" style="max-width:38rem"><h2>2. Cargar los datos guardados</h2><p>Elige el archivo que empieza por «copia-biblioteca». Todo queda como estaba al guardarlo y sustituye lo que hay ahora. Sirve en este aparato o en otro.</p><label class="campo">Archivo guardado<input type="file" id="fCopia" data-c="copia" accept=".json,application/json"></label><div id="err" role="alert"></div><p>Si pasas los datos a otro aparato, usa después solo uno: los cambios no pasan de uno a otro.</p></div>
  <div class="panel" style="max-width:38rem"><h2>Ver los datos en Excel</h2><p>Una hoja con préstamos, libros y alumnos, para consultar o imprimir. Este archivo no se puede volver a cargar aquí.</p><div class="accion"><button class="b borde" data-a="excel" ${dañado?'disabled':''}>Descargar para Excel</button></div></div>
  ${dañado?`<div class="panel" style="max-width:38rem"><h2>Datos dañados</h2><p>Si no tienes copia, descarga antes lo que queda y empieza de cero.</p><div class="accion"><button class="b borde" data-a="bajaDañado">Descargar datos dañados</button><button class="b rojo" data-a="deCero">Empezar de cero</button></div></div>`:''}`
@@ -523,6 +578,40 @@ function formAlumno(a){abre(`<form data-f="alumno" data-id="${a?a.id:''}"><h2>${
 /* Reduce la foto a 360 px como mucho y la pasa a JPEG */
 function reduce(file){return new Promise((ok,no)=>{const u=URL.createObjectURL(file),i=new Image();i.onload=()=>{URL.revokeObjectURL(u);try{const k=Math.min(1,360/Math.max(i.naturalWidth,i.naturalHeight)),c=document.createElement('canvas');c.width=Math.max(1,Math.round(i.naturalWidth*k));c.height=Math.max(1,Math.round(i.naturalHeight*k));const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.imageSmoothingQuality='high';x.drawImage(i,0,0,c.width,c.height);ok(c.toDataURL('image/jpeg',.72))}catch(e){no(e)}};i.onerror=()=>{URL.revokeObjectURL(u);no()};i.src=u})}
 const lineas=t=>t.split(/\r?\n/).map(s=>s.replace(/^\s*(\d+[.)]|[-•*·])\s+/,'').trim()).filter(Boolean);
+const filasTexto=t=>t.split(/\r?\n/).map(s=>s.split(s.includes('\t')?'\t':/;|\|/));
+/* Busca la columna del título y la del autor. Devuelve [título, autor] de cada libro. */
+function columnas(f){
+ f=f.map(r=>r.map(c=>limpia(c))).filter(r=>r.some(Boolean));
+ const T_=/^((titulo|nombre|libro|cuento|obra)s?)( del? (los |el )?(libro|cuento)s?)?$/,h=f.slice(0,10).findIndex(r=>r.some(c=>T_.test(plano(c))));
+ let t=0,a=1;
+ if(h>=0){const c=f[h].map(plano),x=c.findIndex(c=>/^titulo/.test(c)&&T_.test(c));t=x>=0?x:c.findIndex(c=>T_.test(c));a=c.findIndex(c=>/^autor/.test(c));f=f.slice(h+1)}
+ else{const n=Math.max(0,...f.map(r=>r.length));while(t<n-1&&f.every(r=>/^\d*$/.test(r[t]||'')))t++;a=t+1}
+ return f.map(r=>[limpia((r[t]||'').replace(/^(\d+[.)]|[-•*·])\s+/,'')),limpia(r[a]||'',60)]).filter(r=>r[0]);
+}
+const cuenta=()=>{const n=columnas(filasTexto($('#lis').value)).length;$('#cuantos').innerHTML=n?`<b>${pl(n,'libro','libros')} en la lista</b>`:''};
+/* Lee un .xlsx (un ZIP con XML dentro) o un .csv y devuelve sus filas */
+async function leeTabla(f){
+ const buf=await f.arrayBuffer(),u=new Uint8Array(buf);
+ if(u[0]===0xD0&&u[1]===0xCF)throw new Aviso('Ese Excel es de un formato antiguo o tiene contraseña. Guárdalo como .xlsx y prueba otra vez.');
+ if(u[0]!==0x50||u[1]!==0x4B){let t;try{t=new TextDecoder('utf-8',{fatal:true}).decode(buf)}catch(e){t=new TextDecoder('windows-1252').decode(buf)}if(/\0/.test(t))throw 0;return csv(t.replace(/^\ufeff/,''))}
+ const d=new DataView(buf),te=new TextDecoder();let e=u.length-22;while(e>=0&&d.getUint32(e,true)!==0x06054b50)e--;if(e<0)throw 0;
+ const m={};for(let p=d.getUint32(e+16,true),n=d.getUint16(e+10,true);n--;){const l=d.getUint16(p+28,true);m[te.decode(u.subarray(p+46,p+46+l))]=[d.getUint16(p+10,true),d.getUint32(p+20,true),d.getUint32(p+42,true)];p+=46+l+d.getUint16(p+30,true)+d.getUint16(p+32,true)}
+ const xml=async n=>{if(!m[n])return null;const[c,t,o]=m[n],i=o+30+d.getUint16(o+26,true)+d.getUint16(o+28,true),b=new Blob([u.subarray(i,i+t)]);return new DOMParser().parseFromString(await(c?new Response(b.stream().pipeThrough(new DecompressionStream('deflate-raw'))):new Response(b)).text(),'application/xml')};
+ const q=(x,n)=>x?[...x.getElementsByTagNameNS('*',n)]:[],txt=x=>q(x,'t').filter(t=>t.parentNode.localName!=='rPh').map(t=>t.textContent).join('');
+ const comp=q(await xml('xl/sharedStrings.xml'),'si').map(txt),rel={};q(await xml('xl/_rels/workbook.xml.rels'),'Relationship').forEach(r=>{const t=r.getAttribute('Target');rel[r.getAttribute('Id')]=t[0]==='/'?t.slice(1):'xl/'+t});
+ for(const s of q(await xml('xl/workbook.xml'),'sheet')){
+  if(/hidden/i.test(s.getAttribute('state')||''))continue;
+  const id=[...s.attributes].find(a=>a.localName==='id'&&a.namespaceURI),h=await xml(rel[id&&id.value]);
+  const f=q(h,'row').map(r=>{const o=[];q(r,'c').forEach((c,i)=>{const ref=(c.getAttribute('r')||'').match(/^[A-Z]+/),k=ref?[...ref[0]].reduce((n,l)=>n*26+l.charCodeAt(0)-64,0)-1:i,t=c.getAttribute('t'),v=q(c,'v')[0];o[k]=t==='s'?comp[+v.textContent]||'':t==='inlineStr'?txt(c):v?v.textContent:''});return Array.from(o,x=>x||'')}).filter(r=>r.some(x=>x.trim()));
+  if(f.length)return f;
+ }
+ return[];
+}
+function csv(t){
+ const l=t.split(/\r?\n/,1)[0],s=['\t',';',','].find(c=>l.includes(c))||';',f=[[]];let c='',q=false;
+ for(let i=0;i<t.length;i++){const x=t[i];if(q){if(x==='"'){if(t[i+1]==='"'){c+=x;i++}else q=false}else c+=x}else if(x==='"'&&!c)q=true;else if(x===s){f[f.length-1].push(c);c=''}else if(x==='\n'){f[f.length-1].push(c);c='';f.push([])}else if(x!=='\r')c+=x}
+ f[f.length-1].push(c);return f;
+}
 const PISTAS=[['caperuc','caperuza'],['lobo','lobo'],['cerd','a_cerdo'],['pat[oi]','pato'],['manzana','manzana'],['zapat|cenicienta','zapato'],['bota','bota'],['siren','sirena'],['gat[oa]','a_gato'],['perr[oa]|cachorr','a_perro'],['os[oa]s?\\b','a_oso'],['raton|ratit','a_raton'],['leon','a_leon'],['tigre','a_tigre'],['elefant','a_elefante'],['conej|liebre','a_conejo'],['zorr','a_zorro'],['rana|sapo','a_rana'],['vaca','a_vaca'],['mono\\b','a_mono'],['pinguin','a_pinguino'],['poll|gallin','a_pollito'],['pulpo','a_pulpo'],['abeja','a_abeja'],['unicorn','a_unicornio'],['dinos|dragon','dinosaurio'],['luna|noche|sueno','luna'],['\\bsol\\b|verano','sol'],['estrella','estrella'],['castillo|caballer','castillo'],['princes|princip|rey|reina','corona'],['cohete|espacio','cohete'],['planeta|mundo|tierra','planeta'],['barco|pirata|isla','barco'],['pez|mar\\b|oceano','pez'],['bosque|arbol','arbol'],['flor|jardin|primavera','flor'],['casa|casita','casita'],['letra|abeced|palabra','letras'],['futbol|pelota|balon','pelota'],['flaut|music','flauta'],['amor|corazon|abrazo|beso','corazon']].map(([r,d])=>[new RegExp('\\b('+r+')'),d]);
 const NEUTROS=['estrella','arbol','luna','cohete','flor','barco','sol','castillo','planeta','corazon'];
 const adivina=(t,i)=>(PISTAS.find(([r])=>r.test(plano(t)))||[0,NEUTROS[i%NEUTROS.length]])[1];
@@ -551,9 +640,9 @@ function libroExcel(hojas){
  ...hojas.map((h,i)=>[`xl/worksheets/sheet${i+1}.xml`,`${X}<worksheet xmlns="${M}"><sheetViews><sheetView workbookViewId="0"${i?'':' tabSelected="1"'}><pane ySplit="1" topLeftCell="A2" activePane="bottomLeft" state="frozen"/></sheetView></sheetViews><cols>${h.a.map((w,c)=>`<col min="${c+1}" max="${c+1}" width="${w}" customWidth="1"/>`).join('')}</cols><sheetData>${h.f.map((r,f)=>`<row r="${f+1}">${r.map((v,c)=>celda(v,c,f)).join('')}</row>`).join('')}</sheetData></worksheet>`])]);
 }
 const hojas=()=>[
- {n:'Préstamos',a:[24,36,14,18,14,10,18],f:[['Alumno','Libro','Se lo llevó','Tiene que volver','Devuelto','Días','Estado'],...[...E_.prestamos].sort((a,b)=>num(b.salida)-num(a.salida)).map(p=>[nomA(p),titL(p),fechaX(p.salida),fechaX(suma(p.salida,p.plazo)),fechaX(p.devuelto),diasDe(p),p.devuelto?(quedan(p)<0?'Devuelto tarde':'Devuelto'):quedan(p)<0?'Fuera de plazo':'Prestado'])]},
- {n:'Libros',a:[36,26,24,14],f:[['Título','Autor','Ahora lo tiene','Veces prestado'],...alfa(E_.libros,'titulo').map(b=>{const p=prestamoDe(b.id);return[b.titulo,b.autor,p?nomA(p):'',E_.prestamos.filter(x=>x.libroId===b.id).length]})]},
- {n:'Alumnos',a:[24,14,16,16],f:[['Alumno','Animal','Libros ahora','Libros en total'],...alfa(E_.alumnos,'nombre').map(a=>{const l=E_.prestamos.filter(p=>p.alumnoId===a.id);return[a.nombre,ANIMALES[a.animal][0],l.filter(p=>!p.devuelto).length,l.length]})]}];
+ {n:'Préstamos',a:[24,36,14,18,14,10,18,11],f:[['Alumno','Libro','Se lo llevó','Tiene que volver','Devuelto','Días','Estado','Estrellas'],...[...E_.prestamos].sort((a,b)=>num(b.salida)-num(a.salida)).map(p=>[nomA(p),titL(p),fechaX(p.salida),fechaX(suma(p.salida,p.plazo)),fechaX(p.devuelto),diasDe(p),p.devuelto?(quedan(p)<0?'Devuelto tarde':'Devuelto'):quedan(p)<0?'Fuera de plazo':'Prestado',p.estrellas||''])]},
+ {n:'Libros',a:[36,26,24,14,12,10],f:[['Título','Autor','Ahora lo tiene','Veces prestado','Nota media','Reseñas'],...alfa(E_.libros,'titulo').map(b=>{const p=prestamoDe(b.id),d=datosLibro(b);return[b.titulo,b.autor,p?nomA(p):'',d.veces,d.votos?Math.round(d.media*10)/10:'',d.votos]})]},
+ {n:'Alumnos',a:[24,14,14,10,12,12,14,13],f:[['Alumno','Animal','Libros leídos','Reseñas','Nota media','Préstamos','Libros ahora','Con retraso'],...alfa(E_.alumnos,'nombre').map(a=>{const d=datosAlumno(a);return[a.nombre,ANIMALES[a.animal][0],d.leidos,d.resenas,d.resenas?Math.round(d.media*10)/10:'',d.prestamos,d.ahora,d.tarde]})]}];
 function altaAlumno(e,nombre,ani,salvo){
  nombre=limpia(nombre,30);if(!nombre)throw new Aviso('Falta el nombre.');
  const r=e.alumnos.find(a=>a.id!==salvo&&igual(a.nombre,nombre));if(r)throw new Aviso(`Ya hay alguien que se llama ${r.nombre}.`);
@@ -561,6 +650,7 @@ function altaAlumno(e,nombre,ani,salvo){
 }
 /* Tras decir quién es, el niño va al paso que le toca */
 function sigue(a,op){
+ if(F.modo==='mis')return ir('mis',{a},op);
  if(F.modo==='coger')return F.l?ir('cConfirma',{a},op):ir('cLibro',{a},op);
  const ps=activos().filter(p=>p.alumnoId===a);
  if(ps.length===1)ir('dConfirma',{a,pid:ps[0].id},op);else ir('dLibro',{a},op);
@@ -580,7 +670,16 @@ animal(k){intenta(()=>{let a;cambia('Alumno',e=>{a=altaAlumno(e,F.nombre,k)});pi
 cojoLibro:i=>ir('cConfirma',{l:i}),
 cojoYa:()=>intenta(()=>{const p=presta(F.l,F.a);ir('cFin',{p},{limpiaPila:true})}),
 devuelvoLibro:i=>ir('dConfirma',{pid:prestamoDe(i).id}),
-devuelvoYa:()=>intenta(()=>{devuelve(F.pid);ir('dFin',{},{limpiaPila:true})}),
+devuelvoYa:()=>intenta(()=>{devuelve(F.pid);ir('valora',{est:0,desde:''},{limpiaPila:true})}),
+ahoraNo:()=>F.desde==='mis'?atras():ir('dFin',{},{limpiaPila:true}),
+estrella(i){F.est=+i;document.querySelectorAll('.estrellas button').forEach((b,j)=>{b.innerHTML=estr(j<F.est);b.setAttribute('aria-pressed',j+1===F.est)});$('#gusta').textContent=GUSTA[F.est];$('#valorado').style.visibility='visible'},
+valoroYa(){const n=F.est;if(!estOk(n))return;
+ try{cambia('Estrellas',e=>{const p=e.prestamos.find(x=>x.id===F.pid);if(!p||!p.devuelto)throw new Aviso('');p.estrellas=n})}
+ catch(e){return ir('aviso',{t:'Las estrellas no se han guardado',m:'Tu libro sí está devuelto. Avisa al profe.'},{limpiaPila:true})}
+ A.ahoraNo()},
+mis:()=>ir('mQuien',{modo:'mis'}),
+valoroOtra:i=>ir('valora',{pid:i,est:E_.prestamos.find(p=>p.id===i).estrellas,desde:'mis'}),
+ordAl(c){ordAl=ordAl[0]===c?[c,-ordAl[1]]:[c,c==='nombre'?1:-1];const y=scrollY,x=$('.tabla').scrollLeft;pinta(false);scrollTo(0,y);$('.tabla').scrollLeft=x;$('#o-'+c).focus({preventScroll:true})},
 profe:()=>ir('entrar',{x:null}),
 misDatos(){tab='copia';ir('entrar',{x:null})},
 misLibros(){tab='libros';ir('entrar',{x:null})},
@@ -595,12 +694,12 @@ deshacer(){const u=pilaDeshacer[pilaDeshacer.length-1];
 cierra,nuevoLibro:()=>formLibro(),editaLibro:i=>formLibro(libro(i)),
 sinFoto(){fotoTmp='';$('#lFoto').value='';previa()},
 quitaLibro:i=>hecho('Libro quitado',e=>{const p=prestamoDe(i,e),b=libro(i,e);if(!b)return;if(p)throw new Aviso(`Lo tiene ${nomA(p)}. Márcalo como devuelto en el historial antes de quitarlo.`);e.prestamos.forEach(x=>{if(x.libroId===i)x.titulo=b.titulo});e.libros=e.libros.filter(x=>x.id!==i);return `Libro quitado: ${b.titulo}`}),
-listaLibros:()=>abre(`<form data-f="listaLibros"><h2>Pegar una lista de libros</h2><label class="campo">Un libro por línea<small>Para poner el autor, sepáralo con punto y coma: El patito feo; H. C. Andersen. También vale copiar dos columnas de una hoja de cálculo.</small><textarea id="lis" rows="9" required></textarea></label>${pie('Añadir')}</form>`),
+listaLibros:()=>abre(`<form data-f="listaLibros"><h2>Cargar una lista de libros</h2><label class="campo">Archivo de Excel<input type="file" id="fExcel" data-c="excel" accept=".xlsx,.csv,.txt"><small>O copia la columna de títulos en Excel y pégala aquí abajo.</small></label><label class="campo">Un libro por línea<small>Basta con el título. Si tienes el autor, ponlo en la segunda columna o detrás de un punto y coma.</small><textarea id="lis" rows="8" required></textarea></label><p id="cuantos" aria-live="polite"></p><p>Los títulos que ya están no se repiten. Si les falta el autor y viene en la lista, se completa.</p>${pie('Añadir')}</form>`),
 nuevoAlumno:()=>formAlumno(),editaAlumno:i=>formAlumno(alumno(i)),
 quitaAlumno:i=>hecho('Alumno quitado',e=>{const a=alumno(i,e);if(!a)return;if(activos(e).some(p=>p.alumnoId===i))throw new Aviso(`${a.nombre} tiene un libro sin devolver. Márcalo como devuelto en el historial antes de quitar su nombre.`);e.prestamos.forEach(x=>{if(x.alumnoId===i){x.alumno=a.nombre;x.animal=a.animal}});e.alumnos=e.alumnos.filter(x=>x.id!==i);return `Alumno quitado: ${a.nombre}`}),
 listaAlumnos:()=>abre(`<form data-f="listaAlumnos"><h2>Pegar una lista de alumnos</h2><label class="campo">Un nombre por línea<small>Los nombres repetidos se saltan. Cada alumno recibe un animal, que puedes cambiar.</small><textarea id="lis" rows="9" required></textarea></label>${pie('Añadir')}</form>`),
 marcaDevuelto:i=>hecho('Libro marcado como devuelto',e=>{const p=e.prestamos.find(x=>x.id===i);if(!p||p.devuelto)throw new Aviso('Este libro ya está devuelto.');p.devuelto=hoy()<p.salida?p.salida:hoy()}),
-editaPrestamo(i){const p=E_.prestamos.find(x=>x.id===i);abre(`<form data-f="prestamo" data-id="${i}"><h2>Corregir fecha</h2><p style="margin-top:.5rem">${esc(nomA(p))}: ${esc(titL(p))}</p><label class="campo">Día en que se lo llevó<input type="date" id="pSal" value="${p.salida}" max="${hoy()}" required></label><label class="campo">Día en que lo devolvió<input type="date" id="pDev" value="${p.devuelto||''}" max="${hoy()}"><small>Déjalo vacío si todavía lo tiene.</small></label>${pie('Guardar')}</form>`)},
+editaPrestamo(i){const p=E_.prestamos.find(x=>x.id===i);abre(`<form data-f="prestamo" data-id="${i}"><h2>Corregir préstamo</h2><p style="margin-top:.5rem">${esc(nomA(p))}: ${esc(titL(p))}</p><label class="campo">Día en que se lo llevó<input type="date" id="pSal" value="${p.salida}" max="${hoy()}" required></label><label class="campo">Día en que lo devolvió<input type="date" id="pDev" value="${p.devuelto||''}" max="${hoy()}"><small>Déjalo vacío si todavía lo tiene.</small></label><label class="campo">Estrellas<select id="pEst">${[0,1,2,3,4,5].map(n=>`<option value="${n}" ${n===(p.estrellas||0)?'selected':''}>${n?`${n}: ${GUSTA[n]}`:'Sin valorar'}</option>`).join('')}</select></label>${pie('Guardar')}</form>`)},
 guardaCopia(){const c=JSON.parse(JSON.stringify(E_));delete c.config.clave;baja(`copia-biblioteca-${hoy()}.json`,JSON.stringify(c))},
 excel:()=>baja(`biblioteca-${hoy()}.xlsx`,libroExcel(hojas()),XLSX),
 bajaDañado:()=>baja('datos-danados.json',dañado),
@@ -620,21 +719,24 @@ entrar(){if(E_.config.multi&&+$('#mul').value!==F.x[0]*F.x[1])return falla('La m
 libro(f){const b=leeForm(),i=f.dataset.id;if(!b.titulo)return falla('Falta el título.');
  hecho('',e=>{if(i){const x=libro(i,e);if(!x)throw new Aviso('Ese libro ya no está.');Object.assign(x,b);return `Libro cambiado: ${b.titulo}`}e.libros.push({id:uid(),...b});return `Libro añadido: ${b.titulo}`})},
 alumno(f){const i=f.dataset.id,n=$('#alNom').value,k=$('[name=animal]:checked',dlg).value;hecho('',e=>{const a=altaAlumno(e,n,k,i);return `${i?'Alumno cambiado':'Alumno añadido'}: ${a.nombre}`})},
-listaLibros(){const l=lineas($('#lis').value).map(x=>x.split(/\t|;|\|/).map(s=>limpia(s))).filter(x=>x[0]);if(!l.length)return falla('Escribe al menos un título.');
- hecho('',e=>{let rep=0;l.forEach(([t,a=''])=>{if(e.libros.some(b=>igual(b.titulo,t)))rep++;const n=e.libros.length;e.libros.push({id:uid(),titulo:t,autor:a.slice(0,60),color:KC[n%KC.length],dibujo:adivina(t,n),foto:''})});return `${pl(l.length,'libro añadido','libros añadidos')}${rep?`. ${rep===1?'1 título ya estaba y cuenta':rep+' títulos ya estaban y cuentan'} como otro ejemplar`:''}`})},
+listaLibros(){const l=columnas(filasTexto($('#lis').value));if(!l.length)return falla('Escribe al menos un título.');
+ hecho('',e=>{const antes=[...e.libros];let n=0,ya=0,au=0;l.forEach(([t,a])=>{const v=antes.filter(b=>igual(b.titulo,t));if(v.length){ya++;if(a)v.forEach(b=>{if(!b.autor){b.autor=a;au++}});return}const k=e.libros.length;e.libros.push({id:uid(),titulo:t,autor:a,color:KC[k%KC.length],dibujo:adivina(t,k),foto:''});n++});
+  if(!n&&!au)throw new Aviso('Todos esos libros ya están.');return[n||!au?pl(n,'libro añadido','libros añadidos'):'',au?pl(au,'autor completado','autores completados'):'',ya?`${pl(ya,'título ya estaba','títulos ya estaban')}`:''].filter(Boolean).join('. ')})},
 listaAlumnos(){const l=lineas($('#lis').value).map(x=>limpia(x,30));if(!l.length)return falla('Escribe al menos un nombre.');
  hecho('',e=>{let n=0,r=0;l.forEach(x=>{if(e.alumnos.some(a=>igual(a.nombre,x)))r++;else{e.alumnos.push({id:uid(),nombre:x,animal:animalLibre(e)});n++}});if(!n)throw new Aviso('Todos esos nombres ya están.');return `${pl(n,'alumno añadido','alumnos añadidos')}${r?`. ${pl(r,'nombre repetido saltado','nombres repetidos saltados')}`:''}`})},
-prestamo(f){const s=$('#pSal').value,d=$('#pDev').value||null,h=hoy();
+prestamo(f){const s=$('#pSal').value,d=$('#pDev').value||null,est=+$('#pEst').value,h=hoy();
  if(!esFecha(s)||(d&&!esFecha(d)))return falla('Escribe una fecha válida.');if(s>h||(d&&d>h))return falla('La fecha no puede ser posterior a hoy.');if(d&&d<s)return falla('La devolución no puede ser anterior a la salida.');
- hecho('Fecha corregida',e=>{const p=e.prestamos.find(x=>x.id===f.dataset.id);
+ hecho('Préstamo corregido',e=>{const p=e.prestamos.find(x=>x.id===f.dataset.id);
   if(!d&&(!libro(p.libroId,e)||!alumno(p.alumnoId,e)))throw new Aviso('El libro o el alumno ya no está en la biblioteca.');
   const o=e.prestamos.find(x=>x!==p&&x.libroId===p.libroId&&((!d&&!x.devuelto)||(s<(x.devuelto||'9999')&&x.salida<(d||'9999'))));
-  if(o)throw new Aviso(`En esas fechas el libro lo tenía ${nomA(o)}.`);p.salida=s;p.devuelto=d})},
+  if(o)throw new Aviso(`En esas fechas el libro lo tenía ${nomA(o)}.`);p.salida=s;p.devuelto=d;p.estrellas=d?est:0})},
 ajustes(){const n=limpia($('#aNom').value,40),p=+$('#aPla').value,k=$('#aCla').value.trim(),m=$('#aMul').checked,t=$('#aAct').checked;
  if(!n)return falla('Falta el nombre de la biblioteca.');if(!plazoOk(p))return falla('El plazo tiene que ser de 1 a 90 días.');if(!k)return falla('La contraseña no puede estar vacía.');
  hecho('Ajustes guardados',e=>{e.config={nombre:n,plazo:p,clave:k,multi:m};if(t)activos(e).forEach(x=>x.plazo=p)})}
 };
 const CAMBIO={
+orden(i){orden=i.value;if(pant==='profe')$('#filas').innerHTML=L.libros();else $('#baldas').innerHTML=baldas()},
+async excel(i){const f=i.files[0];if(!f)return;try{const l=columnas(await leeTabla(f));if(!l.length)throw new Aviso('No encuentro títulos en ese archivo.');$('#lis').value=l.map(x=>x.join('\t')).join('\n');$('#err',dlg).innerHTML='';cuenta()}catch(e){i.value='';falla(e instanceof Aviso?e.message:'No se puede leer ese archivo. Copia la columna de títulos en Excel y pégala abajo.')}},
 async foto(i){const f=i.files[0];if(!f)return;try{fotoTmp=await reduce(f);$('#err',dlg).innerHTML='';previa()}catch(e){i.value='';falla('No se puede leer esa foto. Prueba con otra en JPG o PNG.')}},
 async copia(i){const f=i.files[0];if(!f)return;try{let o;try{o=JSON.parse(await f.text())}catch(e){throw new Aviso(/\.xlsx?$/i.test(f.name)?'Ese es el archivo de Excel, que no se puede cargar. Elige el que empieza por «copia-biblioteca».':'El archivo no es una copia de esta biblioteca.')}copiaTmp=normaliza(o);
  abre(`<h2>¿Recuperar esta copia?</h2><p style="margin:1rem 0">Tiene ${pl(copiaTmp.libros.length,'libro','libros')}, ${pl(copiaTmp.alumnos.length,'alumno','alumnos')} y ${pl(copiaTmp.prestamos.length,'préstamo','préstamos')}. Se cambiará por lo que hay ahora: ${pl(E_.libros.length,'libro','libros')}, ${pl(E_.alumnos.length,'alumno','alumnos')} y ${pl(E_.prestamos.length,'préstamo','préstamos')}.</p><div id="err" role="alert"></div><div class="pie"><button class="b borde" data-a="cierra">Cancelar</button><button class="b verde" data-a="siCopia">Recuperar</button></div>`)}
@@ -646,6 +748,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b
  A[b.dataset.a](b.dataset.id)});
 document.addEventListener('submit',e=>{e.preventDefault();FORM[e.target.dataset.f](e.target)});
 document.addEventListener('input',e=>{const k=e.target.dataset.i,v=e.target.value;
+ if(e.target.id==='lis'&&$('#cuantos'))cuenta();
  if(k==='busq'){busq=v;$('#baldas').innerHTML=baldas()}
  else if(k==='bLib'){bLib=v;$('#filas').innerHTML=L.libros()}else if(k==='bAl'){bAl=v;$('#filas').innerHTML=L.alumnos()}else if(k==='bHis'){bHis=v;$('#filas').innerHTML=L.historial()}
  else if(e.target.closest('[data-f=libro]')&&e.target.type!=='file')previa()});
