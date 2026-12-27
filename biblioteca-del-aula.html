@@ -400,7 +400,7 @@ function pinta(foco=true){
 }
 function pintaAviso(){
  const z=$('#fijo');
- z.innerHTML=dañado?`<div class="aviso-fijo" role="alert">Los datos guardados están dañados y no se han tocado. Profe: entra en «Copia» para recuperar una copia. <button data-a="profe">Zona del profe</button></div>`
+ z.innerHTML=dañado?`<div class="aviso-fijo" role="alert">Los datos guardados están dañados y no se han tocado. Profe: entra en «Datos» para recuperar una copia. <button data-a="profe">Zona del profe</button></div>`
  :sinMemoria?`<div class="aviso-fijo" role="alert">Este navegador no deja guardar datos. Los préstamos no se guardarán. Prueba con otro navegador o sal del modo privado.</div>`:'';
 }
 const di=t=>{const l=$('#vivo');l.textContent='';setTimeout(()=>l.textContent=t,60)};
@@ -417,7 +417,7 @@ inicio(){
  <div class="filtros" role="group" aria-label="Qué libros ver">${[['todos','Todos',IC.todos],['aqui','Están aquí',svg(li('M16 54L40 78L86 24','#1F9D55',14))],['prestados','Prestados',animal('zorro')]].map(([k,t,i])=>`<button data-a="filtro" data-id="${k}" aria-pressed="${filtro===k}">${i}${t}</button>`).join('')}
  <label class="busca"><span class="oculto">Buscar un libro</span>${IC.lupa}<input type="search" id="busq" data-i="busq" placeholder="Buscar" value="${esc(busq)}" autocomplete="off"></label></div>`:'<div style="height:1rem"></div>'}
  <section class="mueble" aria-label="Estantería"><ul class="baldas" id="baldas">${baldas()}</ul></section>
- ${hay?`<section class="quien"><h2>¿Quién tiene los libros?</h2>${quien()}</section>`:`<div class="opciones"><button class="verde" data-a="misLibros">Añadir mis libros</button><button class="blanco" data-a="ejemplos">Cargar 12 cuentos de ejemplo</button></div>`}
+ ${hay?`<section class="quien"><h2>¿Quién tiene los libros?</h2>${quien()}</section>`:`<div class="opciones"><button class="verde" data-a="misLibros">Añadir mis libros</button><button class="blanco" data-a="ejemplos">Cargar 12 cuentos de ejemplo</button></div><p style="text-align:center;margin-top:1rem"><button class="chico" data-a="misDatos">Ya tengo datos guardados</button></p>`}
  </main>`}},
 cQuien(){return intro('¿Quién eres? Toca tu nombre. Si no estás, toca: No estoy.',`${H1('¿Quién eres?')}${nombres(E_.alumnos,true)}`)},
 nombre(){return intro('Escribe tu nombre. Luego toca: Seguir.',`<div class="centro">${H1('Escribe tu nombre')}<form class="nombre" data-f="nombre"><label class="oculto" for="nom">Tu nombre</label><input id="nom" maxlength="30" autocomplete="off" autocapitalize="words" spellcheck="false" enterkeyhint="next" value="${esc(F.nombre||'')}"><div id="err" role="alert"></div>
@@ -444,7 +444,7 @@ entrar(){if(E_.config.multi&&!F.x)F.x=[6+Math.floor(Math.random()*4),3+Math.floo
  ${E_.config.multi?`<label class="campo" style="margin:0">¿Cuánto es ${F.x[0]} × ${F.x[1]}?<input id="mul" inputmode="numeric" autocomplete="off"></label>`:''}
  <label class="campo" style="margin:0">Contraseña<input id="cla" type="password" autocomplete="off"></label><div id="err" role="alert"></div><button class="enorme verde" style="min-height:4.5rem">Entrar</button></form></div></main>`}},
 profe(){if(!abierto){pant='entrar';return P.entrar()}
- const t=[['libros','Libros'],['alumnos','Alumnos'],['historial','Historial'],['ajustes','Ajustes'],['copia','Copia']];
+ const t=[['libros','Libros'],['alumnos','Alumnos'],['historial','Historial'],['ajustes','Ajustes'],['copia','Datos']];
  return{html:`<nav class="barra"><button class="chico" data-a="casa">${IC.casa}Volver a la biblioteca</button></nav><main class="profe">${H1('Zona del profe')}
  <div class="tabs" role="tablist" aria-label="Apartados">${t.map(([k,n])=>`<button role="tab" id="t-${k}" aria-controls="panel" aria-selected="${tab===k}" tabindex="${tab===k?0:-1}" data-a="tab" data-id="${k}">${n}</button>`).join('')}</div>
  <div role="tabpanel" id="panel" aria-labelledby="t-${tab}">${Z[tab]()}</div>${barraDeshacer()}</main>`}}
@@ -490,8 +490,9 @@ ajustes:()=>{const c=E_.config;return `<form data-f="ajustes" class="panel" styl
  <label class="campo">Contraseña del profe<input id="aCla" maxlength="40" value="${esc(c.clave)}" autocomplete="off" required><small>Sirve para que los niños no entren. No protege datos secretos.</small></label>
  <label class="check"><input type="checkbox" id="aMul" ${c.multi?'checked':''}>Pedir también una multiplicación al entrar</label>
  <div id="err" role="alert"></div><button class="b verde">Guardar ajustes</button></form>`},
-copia:()=>`<div class="panel" style="max-width:38rem"><h2>Guardar una copia</h2><p>Los datos viven solo en este navegador. Guarda una copia de vez en cuando y siempre antes de cambiar de ordenador. La contraseña no va en la copia.</p><div class="accion"><button class="b verde" data-a="guardaCopia" ${dañado?'disabled':''}>Guardar copia en un archivo</button></div></div>
- <div class="panel" style="max-width:38rem"><h2>Recuperar una copia</h2><p>Cambia todo lo que hay ahora por lo que hay en el archivo.</p><label class="campo">Archivo de la copia<input type="file" id="fCopia" data-c="copia" accept=".json,application/json"></label><div id="err" role="alert"></div></div>
+copia:()=>`<div class="panel" style="max-width:38rem"><h2>1. Guardar todos los datos</h2><p>Guarda en un archivo los libros con sus fotos, los alumnos, los préstamos, el historial y los ajustes. Hazlo de vez en cuando, y siempre antes de cambiar de aparato. La contraseña no va en el archivo.</p><div class="accion"><button class="b verde" data-a="guardaCopia" ${dañado?'disabled':''}>Guardar datos en un archivo</button></div></div>
+ <div class="panel" style="max-width:38rem"><h2>2. Cargar los datos guardados</h2><p>Elige el archivo que empieza por «copia-biblioteca». Todo queda como estaba al guardarlo y sustituye lo que hay ahora. Sirve en este aparato o en otro.</p><label class="campo">Archivo guardado<input type="file" id="fCopia" data-c="copia" accept=".json,application/json"></label><div id="err" role="alert"></div><p>Si pasas los datos a otro aparato, usa después solo uno: los cambios no pasan de uno a otro.</p></div>
+ <div class="panel" style="max-width:38rem"><h2>Ver los datos en Excel</h2><p>Una hoja con préstamos, libros y alumnos, para consultar o imprimir. Este archivo no se puede volver a cargar aquí.</p><div class="accion"><button class="b borde" data-a="excel" ${dañado?'disabled':''}>Descargar para Excel</button></div></div>
  ${dañado?`<div class="panel" style="max-width:38rem"><h2>Datos dañados</h2><p>Si no tienes copia, descarga antes lo que queda y empieza de cero.</p><div class="accion"><button class="b borde" data-a="bajaDañado">Descargar datos dañados</button><button class="b rojo" data-a="deCero">Empezar de cero</button></div></div>`:''}`
 };
 function abre(h){dlg.innerHTML=h;if(!dlg.open)dlg.showModal()}
@@ -525,7 +526,34 @@ const lineas=t=>t.split(/\r?\n/).map(s=>s.replace(/^\s*(\d+[.)]|[-•*·])\s+/,'
 const PISTAS=[['caperuc','caperuza'],['lobo','lobo'],['cerd','a_cerdo'],['pat[oi]','pato'],['manzana','manzana'],['zapat|cenicienta','zapato'],['bota','bota'],['siren','sirena'],['gat[oa]','a_gato'],['perr[oa]|cachorr','a_perro'],['os[oa]s?\\b','a_oso'],['raton|ratit','a_raton'],['leon','a_leon'],['tigre','a_tigre'],['elefant','a_elefante'],['conej|liebre','a_conejo'],['zorr','a_zorro'],['rana|sapo','a_rana'],['vaca','a_vaca'],['mono\\b','a_mono'],['pinguin','a_pinguino'],['poll|gallin','a_pollito'],['pulpo','a_pulpo'],['abeja','a_abeja'],['unicorn','a_unicornio'],['dinos|dragon','dinosaurio'],['luna|noche|sueno','luna'],['\\bsol\\b|verano','sol'],['estrella','estrella'],['castillo|caballer','castillo'],['princes|princip|rey|reina','corona'],['cohete|espacio','cohete'],['planeta|mundo|tierra','planeta'],['barco|pirata|isla','barco'],['pez|mar\\b|oceano','pez'],['bosque|arbol','arbol'],['flor|jardin|primavera','flor'],['casa|casita','casita'],['letra|abeced|palabra','letras'],['futbol|pelota|balon','pelota'],['flaut|music','flauta'],['amor|corazon|abrazo|beso','corazon']].map(([r,d])=>[new RegExp('\\b('+r+')'),d]);
 const NEUTROS=['estrella','arbol','luna','cohete','flor','barco','sol','castillo','planeta','corazon'];
 const adivina=(t,i)=>(PISTAS.find(([r])=>r.test(plano(t)))||[0,NEUTROS[i%NEUTROS.length]])[1];
-function baja(nombre,txt){const u=URL.createObjectURL(new Blob([txt],{type:'application/json'})),a=document.createElement('a');a.href=u;a.download=nombre;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000)}
+function baja(nombre,txt,tipo='application/json'){const u=URL.createObjectURL(new Blob([txt],{type:tipo})),a=document.createElement('a');a.href=u;a.download=nombre;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000)}
+/* Hoja de cálculo .xlsx hecha a mano: un ZIP sin comprimir con una hoja por tabla */
+const fechaX=f=>f?{f:num(f)+25569}:'';
+function zip(archivos){
+ const te=new TextEncoder(),tabla=Array.from({length:256},(_,n)=>{for(let k=0;k<8;k++)n=n&1?0xEDB88320^(n>>>1):n>>>1;return n>>>0});
+ const crc=b=>{let c=~0;for(const x of b)c=tabla[(c^x)&255]^(c>>>8);return ~c>>>0};
+ const partes=[],dir=[];let pos=0;
+ const cab=(firma,campos)=>{const b=new DataView(new ArrayBuffer(campos.reduce((a,[n])=>a+n,4)));b.setUint32(0,firma,true);let p=4;campos.forEach(([n,v])=>{n===2?b.setUint16(p,v,true):b.setUint32(p,v,true);p+=n});return new Uint8Array(b.buffer)};
+ for(const[n,t]of archivos){const nom=te.encode(n),d=te.encode(t),com=[[2,20],[2,0x800],[2,0],[2,0],[2,33],[4,crc(d)],[4,d.length],[4,d.length],[2,nom.length],[2,0]];
+  dir.push(cab(0x02014b50,[[2,20],...com,[2,0],[2,0],[2,0],[4,0],[4,pos]]),nom);const h=cab(0x04034b50,com);partes.push(h,nom,d);pos+=h.length+nom.length+d.length}
+ const tam=dir.reduce((a,b)=>a+b.length,0);
+ return new Blob([...partes,...dir,cab(0x06054b50,[[2,0],[2,0],[2,archivos.length],[2,archivos.length],[4,tam],[4,pos],[2,0]])],{type:XLSX});
+}
+const XLSX='application/vnd.openxmlformats-officedocument.spreadsheetml.sheet';
+function libroExcel(hojas){
+ const x=s=>esc(String(s).replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f]/g,'')),X='<?xml version="1.0" encoding="UTF-8" standalone="yes"?>',M='http://schemas.openxmlformats.org/spreadsheetml/2006/main',R='http://schemas.openxmlformats.org/officeDocument/2006/relationships',P='http://schemas.openxmlformats.org/package/2006/',ct='application/vnd.openxmlformats-officedocument.spreadsheetml.';
+ const celda=(v,c,f)=>{const r=String.fromCharCode(65+c)+(f+1);return v===''?'':typeof v==='number'?`<c r="${r}"><v>${v}</v></c>`:v.f!==undefined?`<c r="${r}" s="2"><v>${v.f}</v></c>`:`<c r="${r}" t="inlineStr"${f?'':' s="1"'}><is><t xml:space="preserve">${x(v)}</t></is></c>`};
+ return zip([['[Content_Types].xml',`${X}<Types xmlns="${P}content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="${ct}sheet.main+xml"/><Override PartName="/xl/styles.xml" ContentType="${ct}styles+xml"/>${hojas.map((_,i)=>`<Override PartName="/xl/worksheets/sheet${i+1}.xml" ContentType="${ct}worksheet+xml"/>`).join('')}</Types>`],
+ ['_rels/.rels',`${X}<Relationships xmlns="${P}relationships"><Relationship Id="rId1" Type="${R}/officeDocument" Target="xl/workbook.xml"/></Relationships>`],
+ ['xl/workbook.xml',`${X}<workbook xmlns="${M}" xmlns:r="${R}"><sheets>${hojas.map((h,i)=>`<sheet name="${x(h.n)}" sheetId="${i+1}" r:id="rId${i+1}"/>`).join('')}</sheets></workbook>`],
+ ['xl/_rels/workbook.xml.rels',`${X}<Relationships xmlns="${P}relationships">${hojas.map((_,i)=>`<Relationship Id="rId${i+1}" Type="${R}/worksheet" Target="worksheets/sheet${i+1}.xml"/>`).join('')}<Relationship Id="rId${hojas.length+1}" Type="${R}/styles" Target="styles.xml"/></Relationships>`],
+ ['xl/styles.xml',`${X}<styleSheet xmlns="${M}"><fonts count="2"><font><sz val="11"/><name val="Calibri"/></font><font><b/><sz val="11"/><name val="Calibri"/></font></fonts><fills count="2"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill></fills><borders count="1"><border><left/><right/><top/><bottom/><diagonal/></border></borders><cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs><cellXfs count="3"><xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0"/><xf numFmtId="0" fontId="1" fillId="0" borderId="0" xfId="0" applyFont="1"/><xf numFmtId="14" fontId="0" fillId="0" borderId="0" xfId="0" applyNumberFormat="1"/></cellXfs></styleSheet>`],
+ ...hojas.map((h,i)=>[`xl/worksheets/sheet${i+1}.xml`,`${X}<worksheet xmlns="${M}"><sheetViews><sheetView workbookViewId="0"${i?'':' tabSelected="1"'}><pane ySplit="1" topLeftCell="A2" activePane="bottomLeft" state="frozen"/></sheetView></sheetViews><cols>${h.a.map((w,c)=>`<col min="${c+1}" max="${c+1}" width="${w}" customWidth="1"/>`).join('')}</cols><sheetData>${h.f.map((r,f)=>`<row r="${f+1}">${r.map((v,c)=>celda(v,c,f)).join('')}</row>`).join('')}</sheetData></worksheet>`])]);
+}
+const hojas=()=>[
+ {n:'Préstamos',a:[24,36,14,18,14,10,18],f:[['Alumno','Libro','Se lo llevó','Tiene que volver','Devuelto','Días','Estado'],...[...E_.prestamos].sort((a,b)=>num(b.salida)-num(a.salida)).map(p=>[nomA(p),titL(p),fechaX(p.salida),fechaX(suma(p.salida,p.plazo)),fechaX(p.devuelto),diasDe(p),p.devuelto?(quedan(p)<0?'Devuelto tarde':'Devuelto'):quedan(p)<0?'Fuera de plazo':'Prestado'])]},
+ {n:'Libros',a:[36,26,24,14],f:[['Título','Autor','Ahora lo tiene','Veces prestado'],...alfa(E_.libros,'titulo').map(b=>{const p=prestamoDe(b.id);return[b.titulo,b.autor,p?nomA(p):'',E_.prestamos.filter(x=>x.libroId===b.id).length]})]},
+ {n:'Alumnos',a:[24,14,16,16],f:[['Alumno','Animal','Libros ahora','Libros en total'],...alfa(E_.alumnos,'nombre').map(a=>{const l=E_.prestamos.filter(p=>p.alumnoId===a.id);return[a.nombre,ANIMALES[a.animal][0],l.filter(p=>!p.devuelto).length,l.length]})]}];
 function altaAlumno(e,nombre,ani,salvo){
  nombre=limpia(nombre,30);if(!nombre)throw new Aviso('Falta el nombre.');
  const r=e.alumnos.find(a=>a.id!==salvo&&igual(a.nombre,nombre));if(r)throw new Aviso(`Ya hay alguien que se llama ${r.nombre}.`);
@@ -554,6 +582,7 @@ cojoYa:()=>intenta(()=>{const p=presta(F.l,F.a);ir('cFin',{p},{limpiaPila:true})
 devuelvoLibro:i=>ir('dConfirma',{pid:prestamoDe(i).id}),
 devuelvoYa:()=>intenta(()=>{devuelve(F.pid);ir('dFin',{},{limpiaPila:true})}),
 profe:()=>ir('entrar',{x:null}),
+misDatos(){tab='copia';ir('entrar',{x:null})},
 misLibros(){tab='libros';ir('entrar',{x:null})},
 ejemplos(){const f=e=>{if(e.libros.length)throw new Aviso('Ya hay libros en la biblioteca.');EJEMPLOS.forEach(([titulo,autor,color,d])=>e.libros.push({id:uid(),titulo,autor,color,dibujo:d,foto:''}))};
  if(pant==='profe')hecho('12 cuentos añadidos',f);else intenta(()=>{cambia('12 cuentos añadidos',f,{deshacer:true});pinta()})},
@@ -573,6 +602,7 @@ listaAlumnos:()=>abre(`<form data-f="listaAlumnos"><h2>Pegar una lista de alumno
 marcaDevuelto:i=>hecho('Libro marcado como devuelto',e=>{const p=e.prestamos.find(x=>x.id===i);if(!p||p.devuelto)throw new Aviso('Este libro ya está devuelto.');p.devuelto=hoy()<p.salida?p.salida:hoy()}),
 editaPrestamo(i){const p=E_.prestamos.find(x=>x.id===i);abre(`<form data-f="prestamo" data-id="${i}"><h2>Corregir fecha</h2><p style="margin-top:.5rem">${esc(nomA(p))}: ${esc(titL(p))}</p><label class="campo">Día en que se lo llevó<input type="date" id="pSal" value="${p.salida}" max="${hoy()}" required></label><label class="campo">Día en que lo devolvió<input type="date" id="pDev" value="${p.devuelto||''}" max="${hoy()}"><small>Déjalo vacío si todavía lo tiene.</small></label>${pie('Guardar')}</form>`)},
 guardaCopia(){const c=JSON.parse(JSON.stringify(E_));delete c.config.clave;baja(`copia-biblioteca-${hoy()}.json`,JSON.stringify(c))},
+excel:()=>baja(`biblioteca-${hoy()}.xlsx`,libroExcel(hojas()),XLSX),
 bajaDañado:()=>baja('datos-danados.json',dañado),
 deCero:()=>hecho('Biblioteca vacía',e=>{Object.assign(e,inicial())},{forzar:true,deshacer:false}),
 siCopia(){const c=copiaTmp;hecho('Copia recuperada',e=>{const k=e.config.clave;Object.assign(e,JSON.parse(JSON.stringify(c)));e.config.clave=k},{forzar:!!dañado})}
@@ -606,7 +636,7 @@ ajustes(){const n=limpia($('#aNom').value,40),p=+$('#aPla').value,k=$('#aCla').v
 };
 const CAMBIO={
 async foto(i){const f=i.files[0];if(!f)return;try{fotoTmp=await reduce(f);$('#err',dlg).innerHTML='';previa()}catch(e){i.value='';falla('No se puede leer esa foto. Prueba con otra en JPG o PNG.')}},
-async copia(i){const f=i.files[0];if(!f)return;try{let o;try{o=JSON.parse(await f.text())}catch(e){throw new Aviso('El archivo no es una copia de esta biblioteca.')}copiaTmp=normaliza(o);
+async copia(i){const f=i.files[0];if(!f)return;try{let o;try{o=JSON.parse(await f.text())}catch(e){throw new Aviso(/\.xlsx?$/i.test(f.name)?'Ese es el archivo de Excel, que no se puede cargar. Elige el que empieza por «copia-biblioteca».':'El archivo no es una copia de esta biblioteca.')}copiaTmp=normaliza(o);
  abre(`<h2>¿Recuperar esta copia?</h2><p style="margin:1rem 0">Tiene ${pl(copiaTmp.libros.length,'libro','libros')}, ${pl(copiaTmp.alumnos.length,'alumno','alumnos')} y ${pl(copiaTmp.prestamos.length,'préstamo','préstamos')}. Se cambiará por lo que hay ahora: ${pl(E_.libros.length,'libro','libros')}, ${pl(E_.alumnos.length,'alumno','alumnos')} y ${pl(E_.prestamos.length,'préstamo','préstamos')}.</p><div id="err" role="alert"></div><div class="pie"><button class="b borde" data-a="cierra">Cancelar</button><button class="b verde" data-a="siCopia">Recuperar</button></div>`)}
  catch(e){falla(e instanceof Aviso?e.message:'No se puede leer el archivo.')}finally{i.value=''}}
 };
