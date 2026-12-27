@@ -286,7 +286,7 @@ function gusano(dias,plazo){
 }
 
 /* ===== Utilidades ===== */
-const CLAVE='biblioteca-aula-v1', $=(s,r=document)=>r.querySelector(s), app=$('#app'), dlg=$('#dlg');
+const VERSION='2026.12.27-2106', CLAVE='biblioteca-aula-v1', $=(s,r=document)=>r.querySelector(s), app=$('#app'), dlg=$('#dlg');
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,9);
 const col=new Intl.Collator('es',{sensitivity:'base',numeric:true});
@@ -550,7 +550,7 @@ ajustes:()=>{const c=E_.config;return `<form data-f="ajustes" class="panel" styl
  <label class="check"><input type="checkbox" id="aAct">Cambiar también el plazo de los libros ya prestados</label>
  <label class="campo">Contraseña del profe<input id="aCla" maxlength="40" value="${esc(c.clave)}" autocomplete="off" required><small>Sirve para que los niños no entren. No protege datos secretos.</small></label>
  <label class="check"><input type="checkbox" id="aMul" ${c.multi?'checked':''}>Pedir también una multiplicación al entrar</label>
- <div id="err" role="alert"></div><button class="b verde">Guardar ajustes</button></form>`},
+ <div id="err" role="alert"></div><button class="b verde">Guardar ajustes</button><p style="margin-top:1rem"><small>Versión ${VERSION}</small></p></form>`},
 copia:()=>`<div class="panel" style="max-width:38rem"><h2>1. Guardar todos los datos</h2><p>Guarda en un archivo los libros con sus fotos, los alumnos, los préstamos, las estrellas, el historial y los ajustes. Hazlo de vez en cuando, y siempre antes de cambiar de aparato. La contraseña no va en el archivo.</p><div class="accion"><button class="b verde" data-a="guardaCopia" ${dañado?'disabled':''}>Guardar datos en un archivo</button></div></div>
  <div class="panel" style="max-width:38rem"><h2>2. Cargar los datos guardados</h2><p>Elige el archivo que empieza por «copia-biblioteca». Todo queda como estaba al guardarlo y sustituye lo que hay ahora. Sirve en este aparato o en otro.</p><label class="campo">Archivo guardado<input type="file" id="fCopia" data-c="copia" accept=".json,application/json"></label><div id="err" role="alert"></div><p>Si pasas los datos a otro aparato, usa después solo uno: los cambios no pasan de uno a otro.</p></div>
  <div class="panel" style="max-width:38rem"><h2>Ver los datos en Excel</h2><p>Una hoja con préstamos, libros y alumnos, para consultar o imprimir. Este archivo no se puede volver a cargar aquí.</p><div class="accion"><button class="b borde" data-a="excel" ${dañado?'disabled':''}>Descargar para Excel</button></div></div>
@@ -774,7 +774,14 @@ const repasa=()=>{
  else if(pant==='inicio'&&diaPintado!==hoy())pinta(false);
 };
 setInterval(repasa,2e4);document.addEventListener('visibilitychange',()=>{if(!document.hidden)repasa()});
-carga();pintaAviso();pinta();
+/* En la web, si el navegador ha guardado una versión vieja, abre la nueva. Los datos no se tocan. */
+async function alDia(){
+ if(!/^https?:$/.test(location.protocol)||pant!=='inicio')return;
+ try{const r=await fetch('version.txt?'+Date.now(),{cache:'no-store'});if(!r.ok)return;const v=(await r.text()).trim();
+  if(/^[\w.-]{1,30}$/.test(v)&&v!==VERSION&&pant==='inicio'&&!dlg.open&&!location.search.includes('v='+v))location.replace(location.pathname+'?v='+v)}catch(e){}
+}
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)alDia()});
+carga();pintaAviso();pinta();alDia();
 </script>
 </body>
 </html>
