@@ -158,6 +158,8 @@ dialog{border:0;border-radius:1.4rem;padding:1.4rem;background:var(--crema);colo
 #vivo{top:0;left:0}
 @media(max-width:62rem){.busca{flex-basis:100%;max-width:none;margin:0}}
 @media(max-width:40rem){.dos{grid-template-columns:1fr 1fr}.dos .morado{grid-column:1/-1;flex-direction:row;min-height:4.6rem;padding:.6rem}.dos .morado svg{width:2.6rem}.ordenar{flex:1 1 100%}.ordenar select{flex:1}.mis{gap:.8rem}.mis h1{text-align:center}.mis .cifras{justify-content:center;gap:.5rem}.cifras li{padding:.4rem .8rem;font-size:1rem}.valorar{padding:.6rem .4rem .8rem}}
+.cifras.centradas{justify-content:center;margin-top:0}.dato{font:400 1.15rem/1.2 Andika,sans-serif}.dato b{font:700 1.5rem/1 Fredoka,sans-serif;color:var(--morado)}.claseb{align-self:center;margin-top:1.6rem;font-size:1.3rem;padding:.8rem 1.6rem}.claseb svg{width:2.2rem;height:2.2rem}div.tarj:hover{background:var(--crema)}
+.centro-f{justify-content:center;margin:0 0 1.2rem}
 </style>
 </head>
 <body>
@@ -479,10 +481,14 @@ valora(){const p=E_.prestamos.find(x=>x.id===F.pid);if(!p||!p.devuelto)return av
  return{voz:`¿Te ha gustado el libro ${titL(p)}? Toca las estrellas. Una estrella es nada. Cinco estrellas es me encanta.`,html:`<main class="paso"><nav class="barra"><button class="chico" data-a="ahoraNo">Ahora no</button><span class="esp"></span>${bEsc()}</nav><div class="centro">${H1('¿Te ha gustado?')}<div class="juntos"><div class="libro">${tapaDe(p)}</div></div>
  <div class="valorar"><div class="estrellas" role="group" aria-label="Estrellas">${[1,2,3,4,5].map(i=>`<button data-a="estrella" data-id="${i}" aria-pressed="${n===i}" aria-label="${pl(i,'estrella','estrellas')}: ${GUSTA[i]}">${estr(i<=n)}</button>`).join('')}</div><p id="gusta" aria-live="polite">${GUSTA[n]||'Toca una estrella'}</p></div>
  <button class="enorme verde" id="valorado" data-a="valoroYa" style="min-height:5.5rem;min-width:min(100%,20rem);${n?'':'visibility:hidden'}">${IC.si}Listo</button></div></main>`}},
-mQuien(){return E_.alumnos.length?intro('¿Quién eres? Toca tu nombre.',`${H1('¿Quién eres?')}${nombres(E_.alumnos,false)}`):aviso('Aún no hay lecturas','Coge tu primer libro.')},
+mQuien(){return E_.alumnos.length?intro('¿Quién eres? Toca tu nombre. Para ver las lecturas de todos, toca: Toda la clase.',`${H1('¿Quién eres?')}${nombres(E_.alumnos,false).replace('</ul>',`<li><button class="tarj nuevo" data-a="clase">${IC.todos}Toda la clase</button></li></ul>`)}`):aviso('Aún no hay lecturas','Coge tu primer libro.')},
+clase(){const o=F.oc||'nombre',l=alfa(E_.alumnos,'nombre').map(datosAlumno).sort((a,b)=>o==='nombre'?0:b[o]-a[o]),n=l.reduce((x,d)=>x+d.leidos,0),v=l.reduce((x,d)=>x+d.resenas,0);
+ return intro(`Entre todos habéis leído ${pl(n,'libro','libros')}. Toca un nombre para ver sus libros. Arriba puedes ordenar por nombre, por libros leídos o por reseñas.`,`${H1('Las lecturas de la clase')}<ul class="cifras centradas"><li><b>${n}</b>${n===1?'libro leído':'libros leídos'} entre todos</li><li><b>${v}</b>${v===1?'reseña':'reseñas'}</li></ul>
+ <div class="filtros centro-f" role="group" aria-label="Ordenar">${[['nombre','Nombre',svg(DIBUJOS.letras[1]())],['leidos','Más leídos',IC.todos],['resenas','Más reseñas',estr(1)]].map(([k,t,i])=>`<button data-a="ordClase" data-id="${k}" id="oc-${k}" aria-pressed="${o===k}">${i}${t}</button>`).join('')}</div>
+ <ul class="tarjs clase">${l.map(d=>`<li><button class="tarj" data-a="verLecturas" data-id="${d.a.id}">${animal(d.a.animal)}${esc(d.nombre)}<span class="dato"><b>${d.leidos}</b> ${d.leidos===1?'leído':'leídos'}</span><span class="dato"><b>${d.resenas}</b> ${d.resenas===1?'reseña':'reseñas'}</span></button></li>`).join('')}</ul>`)},
 mis(){const a=alumno(F.a);if(!a)return aviso('¡Ups!','Empieza otra vez.');const d=datosAlumno(a),n=[[d.leidos,d.leidos===1?'libro leído':'libros leídos'],[d.resenas,d.resenas===1?'reseña':'reseñas'],[d.ahora,'en casa']];
- return intro(`${a.nombre}, has leído ${pl(d.leidos,'libro','libros')} y has puesto estrellas a ${pl(d.resenas,'libro','libros')}. ${d.leidos?'Toca un libro para poner o cambiar sus estrellas.':''}`,`<div class="mis"><div class="kid">${animal(a.animal)}</div><div>${H1(esc(a.nombre))}<ul class="cifras">${n.map(([x,t])=>`<li><b>${x}</b>${t}</li>`).join('')}</ul></div></div>
- ${d.l.length?`<h2 class="sub">Mis libros leídos</h2><ul class="tarjs libros">${d.l.map(p=>`<li><button class="tarj" data-a="valoroOtra" data-id="${p.id}" aria-label="${esc(titL(p))}, ${p.estrellas?pl(p.estrellas,'estrella','estrellas'):'sin estrellas'}"><span class="libro">${tapaDe(p)}</span>${cinco(p.estrellas)}</button></li>`).join('')}</ul>`:'<p class="nadie" style="text-align:center">Aquí saldrán los libros que devuelvas.</p>'}`)},
+ return intro(`${F.ver?`${a.nombre} ha`:`${a.nombre}, has`} leído ${pl(d.leidos,'libro','libros')} y ${F.ver?'ha':'has'} puesto estrellas a ${pl(d.resenas,'libro','libros')}. ${d.leidos&&!F.ver?'Toca un libro para poner o cambiar sus estrellas.':''}`,`<div class="mis"><div class="kid">${animal(a.animal)}</div><div>${H1(esc(a.nombre))}<ul class="cifras">${n.map(([x,t])=>`<li><b>${x}</b>${t}</li>`).join('')}</ul></div></div>
+ ${d.l.length?`<h2 class="sub">${F.ver?'Libros leídos':'Mis libros leídos'}</h2><ul class="tarjs libros">${d.l.map(p=>`<li>${F.ver?`<div class="tarj"><span class="libro">${tapaDe(p)}</span>${cinco(p.estrellas)}</div>`:`<button class="tarj" data-a="valoroOtra" data-id="${p.id}" aria-label="${esc(titL(p))}, ${p.estrellas?pl(p.estrellas,'estrella','estrellas'):'sin estrellas'}"><span class="libro">${tapaDe(p)}</span>${cinco(p.estrellas)}</button>`}</li>`).join('')}</ul>`:`<p class="nadie" style="text-align:center">${F.ver?'Todavía no ha terminado ningún libro.':'Aquí saldrán los libros que devuelvas.'}</p>`}${F.ver?'':`<button class="chico claseb" data-a="clase">${IC.todos}Toda la clase</button>`}`)},
 dFin(){const p=E_.prestamos.find(x=>x.id===F.pid);
  return{voz:`¡Gracias, ${nomA(p)}! Deja el libro en la estantería.`,html:`<main class="paso fiesta">${confeti()}<nav class="barra"><span class="esp"></span>${bEsc()}</nav><div class="centro">${H1(`¡Gracias, ${esc(nomA(p))}!`)}<div class="juntos">${buho()}<div class="libro">${tapaDe(p)}</div></div><p style="font-size:1.6rem">Pon el libro en la estantería.</p><button class="enorme verde" data-a="casa" style="min-height:5.5rem;min-width:min(100%,20rem)">${IC.si}Listo</button></div></main>`}},
 aviso(){return aviso(F.t,F.m)},
@@ -650,7 +656,7 @@ function altaAlumno(e,nombre,ani,salvo){
 }
 /* Tras decir quién es, el niño va al paso que le toca */
 function sigue(a,op){
- if(F.modo==='mis')return ir('mis',{a},op);
+ if(F.modo==='mis')return ir('mis',{a,ver:false},op);
  if(F.modo==='coger')return F.l?ir('cConfirma',{a},op):ir('cLibro',{a},op);
  const ps=activos().filter(p=>p.alumnoId===a);
  if(ps.length===1)ir('dConfirma',{a,pid:ps[0].id},op);else ir('dLibro',{a},op);
@@ -677,6 +683,7 @@ valoroYa(){const n=F.est;if(!estOk(n))return;
  try{cambia('Estrellas',e=>{const p=e.prestamos.find(x=>x.id===F.pid);if(!p||!p.devuelto)throw new Aviso('');p.estrellas=n})}
  catch(e){return ir('aviso',{t:'Las estrellas no se han guardado',m:'Tu libro sí está devuelto. Avisa al profe.'},{limpiaPila:true})}
  A.ahoraNo()},
+clase:()=>ir('clase',{oc:'nombre'}),ordClase(k){F.oc=k;const y=scrollY;pinta(false);scrollTo(0,y);$('#oc-'+k).focus({preventScroll:true})},verLecturas:i=>ir('mis',{a:i,ver:true}),
 mis:()=>ir('mQuien',{modo:'mis'}),
 valoroOtra:i=>ir('valora',{pid:i,est:E_.prestamos.find(p=>p.id===i).estrellas,desde:'mis'}),
 ordAl(c){ordAl=ordAl[0]===c?[c,-ordAl[1]]:[c,c==='nombre'?1:-1];const y=scrollY,x=$('.tabla').scrollLeft;pinta(false);scrollTo(0,y);$('.tabla').scrollLeft=x;$('#o-'+c).focus({preventScroll:true})},
